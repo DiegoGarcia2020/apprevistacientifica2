@@ -6,7 +6,7 @@ y abrir cada artículo en PDF o HTML.
 
 Práctica de Aplicaciones Móviles · Ingeniería de Software · UTEQ.
 
-## Diseño v1 (primera versión)
+## Diseño 
 
 > Interfaz del taller guiado, **sustituida por el diseño v2**. Se conserva como referencia del cambio.
 
@@ -15,7 +15,6 @@ Práctica de Aplicaciones Móviles · Ingeniería de Software · UTEQ.
 | <img src="01-revistas.png" width="250" alt="Pantalla de revistas"> | <img src="02-ediciones.png" width="250" alt="Pantalla de ediciones"> | <img src="03-articulos.png" width="250" alt="Pantalla de artículos"> |
 | `RevistasActivity` | `IssuesActivity` | `PubsActivity` |
 
-## Diseño v2 (actual)
 
 Rediseño de la capa visual. La lógica no cambia: todo el ajuste vive en `res/`, así que las
 pantallas y los servicios siguen funcionando igual.
