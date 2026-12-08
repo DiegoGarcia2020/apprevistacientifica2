@@ -12,7 +12,7 @@ Práctica de Aplicaciones Móviles · Ingeniería de Software · UTEQ.
 
 | Revistas | Ediciones | Artículos |
 |:---:|:---:|:---:|
-| <img src="docs/capturas/v1/01-revistas.png" width="250" alt="Pantalla de revistas"> | <img src="docs/capturas/v1/02-ediciones.png" width="250" alt="Pantalla de ediciones"> | <img src="docs/capturas/v1/03-articulos.png" width="250" alt="Pantalla de artículos"> |
+| <img src="01-revistas.png" width="250" alt="Pantalla de revistas"> | <img src="02-ediciones.png" width="250" alt="Pantalla de ediciones"> | <img src="03-articulos.png" width="250" alt="Pantalla de artículos"> |
 | `RevistasActivity` | `IssuesActivity` | `PubsActivity` |
 
 ## Diseño v2 (actual)
