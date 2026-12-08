@@ -1,20 +1,39 @@
 package com.example.apprevistacientifica2
 
+import android.net.Uri
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.apprevistacientifica2.adapters.IssueAdapter
+import com.example.apprevistacientifica2.api.Api
+import com.example.apprevistacientifica2.models.Issue
 
 class IssuesActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_issues)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+    private val datos = mutableListOf<Issue>()
+    private val adaptador = IssueAdapter(datos)
+    private lateinit var id: String
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        id = intent.getStringExtra("journal_id").orEmpty()
+        if (id.isBlank()) { finish(); return }
+        configurarLista("Ediciones de la revista", adaptador) { cargar() }
+        cargar()
+    }
+    private fun cargar() {
+        val estado = findViewById<TextView>(R.id.estado)
+        estado.text = "Cargando ediciones…"
+        Api.cancelar(this, this)
+        Api.get(this, this, "issues.php?j_id=${Uri.encode(id)}", { arr ->
+            datos.clear()
+            for (i in 0 until arr.length())
+                arr.optJSONObject(i)?.let { datos.add(Issue.desde(it)) }
+            adaptador.notifyDataSetChanged()
+            estado.text = if (datos.isEmpty()) "Sin ediciones · Reintentar"
+            else "${datos.size} ediciones · Tocar para actualizar"
+        }, { estado.text = "$it · Tocar para reintentar" })
+    }
+    override fun onDestroy() {
+        Api.cancelar(this, this)
+        super.onDestroy()
     }
 }
